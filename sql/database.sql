@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS students(
     full_name VARCHAR(100),
     email VARCHAR(100),
     password VARCHAR(255),
+    address TEXT,
     course VARCHAR(100)
 );
 
