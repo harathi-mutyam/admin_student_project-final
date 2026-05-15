@@ -4,12 +4,13 @@ include("../config/db.php");
 
 if(isset($_POST['login'])){
 
-$email=$_POST['email'];
+        #$email=$_POST['email'];
+$student_id = $_POST['student_id'];
 $password=md5($_POST['password']);
 
 $query=mysqli_query($conn,
 "SELECT * FROM students
-WHERE email='$email'
+WHERE student_id='$student_id'
 AND password='$password'");
 
 if(mysqli_num_rows($query)>0){
@@ -41,9 +42,9 @@ echo "Invalid Login";
 
 <form method="POST">
 
-<input type="email"
-name="email"
-placeholder="Email"
+<input type="student_id"
+name="student_id"
+placeholder="Enter your Student ID"
 required>
 
 <input type="password"
