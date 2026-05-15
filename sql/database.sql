@@ -9,7 +9,7 @@ CREATE TABLE admins(
 );
 
 INSERT INTO admins(username,password)
-VALUES('admin',MD5('admin123'));
+VALUES('admin','admin123');
 
 CREATE TABLE students(
     id INT AUTO_INCREMENT PRIMARY KEY,
