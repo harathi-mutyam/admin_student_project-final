@@ -5,6 +5,9 @@ if(isset($_POST['save'])){
 
     $student_id = mysqli_real_escape_string($conn, $_POST['student_id']);
     $full_name  = mysqli_real_escape_string($conn, $_POST['full_name']);
+    $email      = mysqli_real_escape_string($conn, $_POST['email']);
+    $password   = mysqli_real_escape_string($conn, $_POST['password']);
+    $address    = mysqli_real_escape_string($conn, $_POST['address']);
     $course     = mysqli_real_escape_string($conn, $_POST['course']);
 
     // CHECK IF STUDENT EXISTS
@@ -20,9 +23,11 @@ if(isset($_POST['save'])){
 
     } else {
 
-        mysqli_query($conn,
-        "INSERT INTO students(student_id,full_name,course)
-        VALUES('$student_id','$full_name','$course')");
+            mysqli_query($conn,
+        "INSERT INTO students
+        (student_id,full_name,email,password,address,course)
+        VALUES
+        ('$student_id','$full_name','$email','$password','$address','$course')");
 
         echo "<script>
             alert('Student Added Successfully');
@@ -39,6 +44,18 @@ if(isset($_POST['save'])){
 <title>Add Student</title>
 
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    resize:vertical;
+}
+
+</style>
 
 </head>
 
@@ -76,6 +93,25 @@ required>
 name="full_name"
 placeholder="Full Name"
 required>
+
+<input type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input type="password"
+name="password"
+placeholder="Password"
+required>
+
+<textarea
+name="address"
+placeholder="Address"
+rows="4"
+required></textarea>
+
+
+
 
 <input type="text"
 name="course"
