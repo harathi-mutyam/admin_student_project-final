@@ -3,26 +3,63 @@ include("../config/db.php");
 
 if(isset($_POST['save'])){
 
-    $student_id=$_POST['student_id'];
-    $full_name=$_POST['full_name'];
-    $course=$_POST['course'];
+    $student_id = mysqli_real_escape_string($conn, $_POST['student_id']);
+    $full_name  = mysqli_real_escape_string($conn, $_POST['full_name']);
+    $course     = mysqli_real_escape_string($conn, $_POST['course']);
 
-    mysqli_query($conn,
-    "INSERT INTO students(student_id,full_name,course)
-    VALUES('$student_id','$full_name','$course')");
+    // CHECK IF STUDENT EXISTS
+    $check = mysqli_query($conn,
+        "SELECT * FROM students WHERE student_id='$student_id'");
 
-    echo "Student Added";
+    if(mysqli_num_rows($check) > 0){
+
+        echo "<script>
+            alert('Student ID already exists! Please use a different ID.');
+            window.location='add_student.php';
+        </script>";
+
+    } else {
+
+        mysqli_query($conn,
+        "INSERT INTO students(student_id,full_name,course)
+        VALUES('$student_id','$full_name','$course')");
+
+        echo "<script>
+            alert('Student Added Successfully');
+            window.location='add_student.php';
+        </script>";
+    }
 }
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
+
 <title>Add Student</title>
+
 <link rel="stylesheet" href="../assets/css/style.css">
+
 </head>
 
 <body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    Add Student
+</div>
+
+<!-- MENU -->
+<div class="menu" style="text-align:center; margin-top:20px;">
+
+    <a href="admin_dashboard.php">Dashboard</a>
+    <a href="manage_marks.php">Manage Marks</a>
+    <a href="manage_attendance.php">Manage Attendance</a>
+    <a href="logout.php">Logout</a>
+
+</div>
+
+<hr>
 
 <div class="container">
 
