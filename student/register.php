@@ -1,28 +1,32 @@
 <?php
+session_start();
 include("../config/db.php");
 
 if(isset($_POST['register'])){
 
-    $student_id=$_POST['student_id'];
-    $email=$_POST['email'];
-    $password=md5($_POST['password']);
+    $student_id = $_POST['student_id'];
+    $email = $_POST['email'];
+    $password = md5($_POST['password']);
 
-    $check=mysqli_query($conn,
-    "SELECT * FROM students
-    WHERE student_id='$student_id'");
+    // CHECK IF STUDENT EXISTS
+    $check = mysqli_query($conn,
+    "SELECT * FROM students WHERE student_id='$student_id'");
 
-    if(mysqli_num_rows($check)>0){
+    if(mysqli_num_rows($check) > 0){
 
-        mysqli_query($conn,
-        "UPDATE students
-        SET email='$email',
-        password='$password'
-        WHERE student_id='$student_id'");
+        echo "<script>
+            alert('Already registered user. Please login or reset password.');
+            window.location.href='student_login.php';
+        </script>";
+        exit();
 
-        echo "Registration Successful";
+    } else {
 
-    }else{
-        echo "Invalid Student ID";
+        echo "<script>
+            alert('Invalid Student ID. Contact admin.');
+            window.location.href='student_login.php';
+        </script>";
+        exit();
     }
 }
 ?>
@@ -42,20 +46,11 @@ if(isset($_POST['register'])){
 
 <form method="POST">
 
-<input type="text"
-name="student_id"
-placeholder="Student ID"
-required>
+<input type="text" name="student_id" placeholder="Student ID" required>
 
-<input type="email"
-name="email"
-placeholder="Email"
-required>
+<input type="email" name="email" placeholder="Email" required>
 
-<input type="password"
-name="password"
-placeholder="Password"
-required>
+<input type="password" name="password" placeholder="Password" required>
 
 <button name="register">Register</button>
 
