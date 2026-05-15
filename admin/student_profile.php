@@ -1,94 +1,162 @@
 <?php
+session_start();
 include("../config/db.php");
+
+if(!isset($_SESSION['admin'])){
+    header("Location: admin_login.php");
+    exit();
+}
+
+/* ✅ DELETE MARK (same page) */
+if(isset($_POST['delete_mark'])){
+    $id = $_POST['id'];
+    mysqli_query($conn,"DELETE FROM marks WHERE id='$id'");
+    echo "<script>alert('Mark Deleted');</script>";
+}
+
+/* ✅ DELETE ATTENDANCE (same page) */
+if(isset($_POST['delete_attendance'])){
+    $id = $_POST['id'];
+    mysqli_query($conn,"DELETE FROM attendance WHERE id='$id'");
+    echo "<script>alert('Attendance Deleted');</script>";
+}
 
 $id = $_GET['id'];
 
-/* Get student info */
-$student = mysqli_query($conn, "SELECT * FROM students WHERE id=$id");
-$stu = mysqli_fetch_assoc($student);
+/* STUDENT INFO */
+$student = mysqli_fetch_assoc(
+    mysqli_query($conn,
+    "SELECT * FROM students WHERE id='$id'")
+);
 
-/* Marks */
-$marks = mysqli_query($conn, "
-    SELECT * FROM marks
-    WHERE student_id='{$stu['student_id']}'
-");
+/* MARKS */
+$marks = mysqli_query($conn,
+"SELECT * FROM marks WHERE student_id='{$student['student_id']}'");
 
-/* Attendance */
-$attendance = mysqli_query($conn, "
-    SELECT * FROM attendance
-    WHERE student_id='{$stu['student_id']}'
-");
+/* ATTENDANCE */
+$attendance = mysqli_query($conn,
+"SELECT * FROM attendance WHERE student_id='{$student['student_id']}'");
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Profile</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
 
-    <style>
-        .box{
-            width:80%;
-            margin:auto;
-            background:white;
-            padding:20px;
-            border-radius:10px;
-            margin-top:20px;
-        }
-        table{
-            width:100%;
-            border-collapse:collapse;
-        }
-        th{
-            background:#0d6efd;
-            color:white;
-        }
-        th,td{
-            border:1px solid #ccc;
-            padding:10px;
-            text-align:center;
-        }
-        .no-data{
-            text-align:center;
-            padding:15px;
-            background:#fff3cd;
-        }
-    </style>
+<title>Student Profile</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+
+.navbar{
+    background:#0d6efd;
+    color:white;
+    padding:15px;
+    font-size:18px;
+}
+
+.menu{
+    text-align:center;
+    margin-top:20px;
+}
+
+.menu a{
+    margin:10px;
+    padding:10px 15px;
+    background:#0d6efd;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.container{
+    width:80%;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+    padding:10px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+.btn{
+    padding:6px 10px;
+    background:#0d6efd;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn-green{ background:green; }
+.btn-red{ background:red; }
+
+</style>
+
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+<div class="navbar">
+    Student Profile
+</div>
 
-<div class="navbar">Student Profile
+<!-- MENU -->
+<div class="menu">
 
+    <a href="admin_dashboard.php">Dashboard</a>
+    <a href="add_student.php">Add Student</a>
+    <a href="manage_marks.php">Manage Marks</a>
+    <a href="manage_attendance.php">Manage Attendance</a>
+    <a href="logout.php">Logout</a>
 
 </div>
 
-<div class="box">
+<!-- STUDENT INFO -->
+<div class="container">
 
 <h2>Student Info</h2>
 
-<p><b>Name:</b> <?= $stu['full_name'] ?></p>
-<p><b>Email:</b> <?= $stu['email'] ?></p>
-<p><b>Course:</b> <?= $stu['course'] ?></p>
+<p><b>Name:</b> <?php echo $student['full_name']; ?></p>
+<p><b>Student ID:</b> <?php echo $student['student_id']; ?></p>
+<p><b>Email:</b> <?php echo $student['email'] ?? 'N/A'; ?></p>
+<p><b>Course:</b> <?php echo $student['course']; ?></p>
 
-<a href="edit_student.php?id=<?= $stu['id'] ?>" style="color:green;">
-    Edit Student
+<a class="btn btn-green"
+   href="edit_student.php?id=<?php echo $student['id']; ?>">
+   Edit Student
 </a>
-<br>
- <a href="admin_dashboard.php" style="margin-right:20px;">
-        ⬅ Dashboard
-    </a>
 
 </div>
 
 <!-- MARKS -->
-<!-- MARKS -->
-<div class="box">
+<div class="container">
 
 <h2>Marks</h2>
 
+<a class="btn"
+   href="manage_marks.php?student_id=<?php echo $student['student_id']; ?>">
+   + Add Marks
+</a>
+
 <table>
+
 <tr>
     <th>Subject</th>
     <th>Marks</th>
@@ -98,27 +166,50 @@ $attendance = mysqli_query($conn, "
 <?php if(mysqli_num_rows($marks) > 0){ ?>
 
     <?php while($m = mysqli_fetch_assoc($marks)){ ?>
-        <tr>
-            <td><?= $m['subject_name'] ?></td>
-            <td><?= $m['marks'] ?></td>
-            <td>
-                <a href="edit_marks.php?id=<?= $m['id'] ?>" style="color:green;">
-                    Edit
-                </a>
-                |
-                <a href="delete_marks.php?id=<?= $m['id'] ?>&student_id=<?= $stu['id'] ?>"
-                   onclick="return confirm('Delete this mark?')"
-                   style="color:red;">
+
+    <tr>
+        <td><?php echo $m['subject_name']; ?></td>
+        <td><?php echo $m['marks']; ?></td>
+        <td>
+
+            <a class="btn btn-green"
+               href="manage_marks.php?edit=<?php echo $m['id']; ?>">
+               Edit
+            </a>
+
+            <!-- ✅ SAME PAGE DELETE -->
+            <form method="POST" style="display:inline;">
+                <input type="hidden" name="id" value="<?php echo $m['id']; ?>">
+
+                <button type="submit"
+                    name="delete_mark"
+                    onclick="return confirm('Delete this mark?');"
+                    style="background:red;color:white;border:none;
+               padding:4px 8px;
+               font-size:12px;
+               border-radius:4px;
+               cursor:pointer;
+               width:auto;">
                     Delete
-                </a>
-            </td>
-        </tr>
+                </button>
+            </form>
+
+        </td>
+    </tr>
+
     <?php } ?>
 
 <?php } else { ?>
 
 <tr>
-    <td colspan="3" class="no-data">No marks available</td>
+    <td colspan="3">
+        No marks available
+        <br><br>
+        <a class="btn"
+           href="manage_marks.php?student_id=<?php echo $student['student_id']; ?>">
+           Add First Mark
+        </a>
+    </td>
 </tr>
 
 <?php } ?>
@@ -127,16 +218,15 @@ $attendance = mysqli_query($conn, "
 
 </div>
 
-
-
-
-<!-- Attendence -->
-
-
 <!-- ATTENDANCE -->
-<div class="box">
+<div class="container">
 
 <h2>Attendance</h2>
+
+<a class="btn"
+   href="manage_attendance.php?student_id=<?php echo $student['student_id']; ?>">
+   + Add Attendance
+</a>
 
 <table>
 
@@ -150,38 +240,48 @@ $attendance = mysqli_query($conn, "
 
     <?php while($a = mysqli_fetch_assoc($attendance)){ ?>
 
-        <tr>
+    <tr>
+        <td><?php echo $a['attendance_date']; ?></td>
+        <td><?php echo $a['status']; ?></td>
+        <td>
 
-            <td><?= $a['attendance_date'] ?></td>
+            <a class="btn btn-green"
+               href="manage_attendance.php?edit=<?php echo $a['id']; ?>">
+               Edit
+            </a>
 
-            <td><?= $a['status'] ?></td>
+            <!-- ✅ SAME PAGE DELETE -->
+            <form method="POST" style="display:inline;">
+                <input type="hidden" name="id" value="<?php echo $a['id']; ?>">
 
-            <td>
-
-                <a href="edit_attendance.php?id=<?= $a['id'] ?>"
-                   style="color:green;">
-                    Edit
-                </a>
-
-                |
-
-                <a href="delete_attendance.php?id=<?= $a['id'] ?>&student_id=<?= $stu['id'] ?>"
-                   onclick="return confirm('Delete attendance?')"
-                   style="color:red;">
+                <button type="submit"
+                    name="delete_attendance"
+                    onclick="return confirm('Delete this record?');"
+                     style="background:red;color:white;border:none;
+               padding:4px 8px;
+               font-size:12px;
+               border-radius:4px;
+               cursor:pointer;
+               width:auto;">
                     Delete
-                </a>
+                </button>
+            </form>
 
-            </td>
-
-        </tr>
+        </td>
+    </tr>
 
     <?php } ?>
 
 <?php } else { ?>
 
 <tr>
-    <td colspan="3" class="no-data">
+    <td colspan="3">
         No attendance available
+        <br><br>
+        <a class="btn"
+           href="manage_attendance.php?student_id=<?php echo $student['student_id']; ?>">
+           Add First Attendance
+        </a>
     </td>
 </tr>
 
@@ -190,5 +290,6 @@ $attendance = mysqli_query($conn, "
 </table>
 
 </div>
+
 </body>
 </html>
