@@ -55,8 +55,27 @@ required>
 <button name="login">Login</button>
 
 </form>
+   <!-- Forgot Password -->
+    <p style="margin-top:10px;">
 
+        <a href="#"
+           onclick="showForgotPasswordAlert()">
+
+            Forgot Password?
+
+        </a>
+
+    </p>
 </div>
+<script>
+
+function showForgotPasswordAlert() {
+
+    alert("If you forgot your password, please contact the admin.");
+
+}
+
+</script>
 
 </body>
 </html>
