@@ -32,12 +32,17 @@ if(isset($_POST['update'])){
     $student_id = $_POST['student_id'];
     $full_name  = $_POST['full_name'];
     $email      = $_POST['email'];
+    $password   = $_POST['password'];
+    $address    = $_POST['address'];
+
     $course     = $_POST['course'];
 
     $sql = "UPDATE students SET
             student_id='$student_id',
             full_name='$full_name',
             email='$email',
+            password='$password',
+            address='$address',
             course='$course'
             WHERE id='$id'";
 
@@ -77,6 +82,13 @@ if(isset($_POST['update'])){
     <label>Email</label>
     <input type="email" name="email"
            value="<?php echo $row['email']; ?>">
+<label>Password</label>
+<input type="text" name="password"
+       value="<?php echo $row['password']; ?>">
+
+<label>Address</label>
+<textarea name="address"
+style="width:100%;padding:10px;"><?php echo $row['address']; ?></textarea>
 
     <label>Course</label>
     <input type="text" name="course"
@@ -87,7 +99,6 @@ if(isset($_POST['update'])){
 </form>
 
 <br>
-
 <a href="admin_dashboard.php">⬅ Back to Dashboard</a>
 
 </div>
