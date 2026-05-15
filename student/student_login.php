@@ -1,0 +1,61 @@
+<?php
+session_start();
+include("../config/db.php");
+
+if(isset($_POST['login'])){
+
+$email=$_POST['email'];
+$password=md5($_POST['password']);
+
+$query=mysqli_query($conn,
+"SELECT * FROM students
+WHERE email='$email'
+AND password='$password'");
+
+if(mysqli_num_rows($query)>0){
+
+$row=mysqli_fetch_assoc($query);
+
+$_SESSION['student_id']=$row['student_id'];
+
+header("Location: student_dashboard.php");
+
+}else{
+echo "Invalid Login";
+}
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Login</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Login</h2>
+
+<form method="POST">
+
+<input type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input type="password"
+name="password"
+placeholder="Password"
+required>
+
+<button name="login">Login</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
