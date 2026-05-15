@@ -11,8 +11,8 @@ $student_id = $_SESSION['student_id'];
 
 if(isset($_POST['update'])){
 
-    $old = md5($_POST['old_password']);
-    $new = md5($_POST['new_password']);
+    $old = $_POST['old_password'];
+    $new = $_POST['new_password'];
 
     $check = mysqli_query($conn,
     "SELECT * FROM students
