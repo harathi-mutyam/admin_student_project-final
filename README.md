@@ -1,17 +1,41 @@
-Connect to EC2
-ssh -i key.pem ubuntu@EC2-PUBLIC-IP
-2️⃣ Update Ubuntu
+# Student Management application with php python and mysql 
+# Create a Ec2 instance
+ubunut ,t3.small , student-key.pem ,student-sg ,20gb
+
+**student-sg**  inbound rules
+
+| Type       | Port |
+| ---------- | ---- |
+| SSH        | 22   |
+| HTTP       | 80   |
+| Custom TCP | 8080 |
+| Custom TCP | 5000 |
+
+
+## Connect to EC2
+```shell
+ssh -i Donwloads/student-key.pem ubuntu@EC2-PUBLIC-IP
+```
+## 2️⃣ Update Ubuntu
+```shell
 sudo apt update
 sudo apt upgrade -y
-3️⃣ Install Git
+```
+## 3️⃣ Install Git
+```shell
 sudo apt install git -y
-4️⃣ Install Docker Engine
+```
+##  4️⃣ Install Docker Engine
+```shell
 sudo apt install docker.io -y
 
 Verify:
 
 docker --version
-5️⃣ Enable Docker
+```
+
+## 5️⃣ Enable Docker
+```shell
 sudo systemctl enable docker
 sudo systemctl start docker
 
@@ -22,12 +46,12 @@ sudo systemctl status docker
 Press:
 
 q
+```
 
-Correct way to install Docker Compose V2 on Ubuntu
+## Correct way to install Docker Compose V2 on Ubuntu
 
-Here’s a step-by-step method that works reliably:
 
-Step 1: Set up Docker’s official repository (if not done already)
+### Step 1: Set up Docker’s official repository
 ```bash
 sudo apt update
 sudo apt install ca-certificates curl gnupg lsb-release -y
@@ -40,32 +64,37 @@ echo \
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 ```
-Step 2: Update package index
-
+### Step 2: Update package index
+```bash
   sudo apt update
-  
-Step 3: Install Docker Compose plugin
-
+ ``` 
+### Step 3: Install Docker Compose plugin
+```bash
   sudo apt install docker-compose-plugin -y
 
   docker compose version
 
-  Add your user to the Docker group
+```
+  **Add your user to the Docker group**
 
 This allows you to run Docker commands without sudo:
 
 # Create the docker group if it doesn't exist
+```bash
 sudo groupadd docker
-
+```
 # Add your user to the docker group
+```bash
 sudo usermod -aG docker $USER
-
+```
 # Apply the group change (you need to log out and back in, or run:)
+```bash
 newgrp docker
-
+```
 # Test
 ```shell
 docker ps
+git clone 
 
 docker compose up --build -d
 
