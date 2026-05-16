@@ -49,6 +49,33 @@ student_management_system/
 │
 └── index.php
 ````
+
+## Features
+### Admin Features
+````shell
+Admin Login
+Add Students
+Manage Student Marks
+Manage Attendance
+View All Students
+Manage Student Records
+Dashboard Access
+Session Authentication
+````
+### Student Features
+````shell
+Student Registration
+Student Login
+View Marks
+View Attendance
+Dashboard Access
+````
+### Python Flask API
+````shell
+Total Student Count API
+MySQL Database Integration
+Flask Backend Support
+````
 # Create a Ec2 instance
 ubunut ,t3.small , student-key.pem ,student-sg ,20gb
 
