@@ -64,10 +64,13 @@ sudo usermod -aG docker $USER
 newgrp docker
 
 # Test
+```shell
 docker ps
 
 docker compose up --build -d
 
+docker compose down -v
+```
 
 
   
