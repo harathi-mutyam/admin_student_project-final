@@ -104,8 +104,11 @@ http://YOUR-EC2-IP:8080
 ### Flask API
 http://YOUR-EC2-IP:5000
 ### Default Admin Login
-|Username|	Password|
-|admin	|admin123|
+
+| Username       | Password |
+| ---------- | ---- |
+| admin        | admin123   |
+
 
 
 docker compose down -v
