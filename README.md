@@ -22,10 +22,6 @@ student_management_system/
 ├── assets/
 │   ├── css/
 │   │   └── style.css
-│   
-│   
-│   
-│   
 │
 ├── config/
 │   └── db.php
