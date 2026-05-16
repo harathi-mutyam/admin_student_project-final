@@ -1,4 +1,8 @@
-# Student Management application with php python and mysql 
+# Student Management application 
+A complete Student Management System built using PHP, Python Flask, MySQL, Docker, and AWS EC2.
+
+This project provides separate login systems for Admin and Students.
+
 ## Project architecture
 ```shell
 student_management_system/
