@@ -1,4 +1,56 @@
 # Student Management application with php python and mysql 
+## Project architecture
+```shell
+student_management_system/
+│
+├── admin/
+│   ├── admin_login.php
+│   ├── admin_dashboard.php
+│   ├── add_student.php
+│   ├── manage_marks.php
+│   ├── manage_attendance.php
+│   └── logout.php
+│
+├── student/
+│   ├── register.php
+│   ├── student_login.php
+│   ├── student_dashboard.php
+│   ├── view_marks.php
+│   ├── view_attendance.php
+│   └── logout.php
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── images/
+│   │   └── logo.png
+│   │
+│   └── js/
+│       └── script.js
+│
+├── config/
+│   └── db.php
+│
+├── python/
+│   ├── app.py
+│   ├── attendance_report.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── sql/
+│   └── database.sql
+│
+├── Dockerfile
+│
+├── docker-compose.yml
+│
+├── .gitignore
+│
+├── README.md
+│
+└── index.php
+````
 # Create a Ec2 instance
 ubunut ,t3.small , student-key.pem ,student-sg ,20gb
 
