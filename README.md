@@ -22,12 +22,10 @@ student_management_system/
 ├── assets/
 │   ├── css/
 │   │   └── style.css
-│   │
-│   ├── images/
-│   │   └── logo.png
-│   │
-│   └── js/
-│       └── script.js
+│   
+│   
+│   
+│   
 │
 ├── config/
 │   └── db.php
